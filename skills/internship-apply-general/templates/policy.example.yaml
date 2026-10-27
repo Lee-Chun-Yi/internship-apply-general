@@ -1,0 +1,36 @@
+# career/policy.yaml — how rounds behave. Written by setup stage 1 (tools, mail) and stage 4.
+mode: review                 # manual | review | auto-safe | auto
+channels:
+  ats_api_boards: true       # Greenhouse / Lever / Ashby from targets.yaml
+  linkedin_easy_apply: false
+  handshake: false
+  guest_portals: false       # Eightfold / Phenom / Oracle guest apply (auto mode only)
+limits:
+  max_per_company: 3
+  max_per_run: 40
+  linkedin_easy_apply_per_run: 15
+cover_letter: only_if_required   # only_if_required | never
+salary_text: "Open / negotiable, in line with your standard intern compensation"
+accounts: park               # unattended runs never sign in or create accounts
+captcha: user                # never solved by the agent
+mail:
+  provider: none             # gmail_mcp | outlook_com | outlook_mcp | none
+  read_codes: true           # only application verification / security-code emails
+  reply_watch: true          # recent job-related emails → tracker status
+  archive_confirmations: false
+  archive_folder: "Archive"
+tools:
+  jobs_mcp_path: ""          # folder of jobs-mcp (from job-agent-skills), used by scripts/scan.py
+  chrome_debug_url: "http://127.0.0.1:9333"
+schedule:
+  enabled: false
+  days: [Mon, Wed, Fri]
+  time: "05:00"
+  hard_stop: "10:30"
+report:
+  destination: chat          # chat | file
+extras:
+  on_campus: {enabled: false, school: "", careers_url: "", sources_file: "career/on_campus_sources.md"}
+  home_country_track: {enabled: false, country: "", targets_file: "career/home_country_targets.md"}
+  referral_drafts: false     # drafts only; never sends
+park_tab_limit: 10

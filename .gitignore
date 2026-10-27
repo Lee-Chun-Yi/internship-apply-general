@@ -1,0 +1,11 @@
+# Never commit a personal workspace. These paths only exist if you set up a workspace inside the repo.
+career/
+resumes/
+applications/
+run/
+reports/
+*.pdf
+questionnaire.filled.md
+__pycache__/
+*.pyc
+.DS_Store

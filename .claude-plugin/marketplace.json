@@ -1,0 +1,11 @@
+{
+  "name": "internship-apply-general",
+  "owner": { "name": "internship-apply-general contributors" },
+  "plugins": [
+    {
+      "name": "internship-apply-general",
+      "source": "./",
+      "description": "Guided, truthful internship/job application pipeline for Claude Code."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# career/profile.yaml — written by /internship-apply-general setup (stage 1–3). Keep this file private.
+identity:
+  legal_first: "Alex"
+  legal_last: "Example"
+  preferred_name: ""
+  email: "alex@example.edu"
+  phone: "+1 555-555-0100"
+  street: ""                 # only used when a form requires it
+  city: "Springfield"
+  state: "IL"
+  zip: "62701"
+  country: "United States"
+  linkedin: "https://www.linkedin.com/in/your-handle/"
+  github: ""
+  portfolio: ""
+education:
+  - school: "Example University"
+    degree_level: masters     # bachelors | masters | phd | other
+    degree: "M.S. Electrical Engineering"
+    major: "Electrical Engineering"
+    start: "2026-09"
+    graduation: "2028-05"
+    gpa: "3.4/4.0"
+    gpa_policy: only_if_required   # always | only_if_required | never
+  - school: "Previous University"
+    degree_level: bachelors
+    degree: "B.S. Mechanical Engineering"
+    graduation: "2026-06"
+target:
+  season: "Summer 2027"
+  earliest_start: "2027-05-17"
+  weeks: "10-12"
+  role_families: [controls_robotics, embedded, ml_vision, software]
+  locations: {country: "United States", states: [], remote_ok: true}
+  relocate: true
+  onsite: true
+work_auth:
+  country: "United States"
+  status: "F-1"               # citizen | permanent_resident | F-1 | J-1 | H-1B | other | not_authorized
+  authorized_now: true
+  needs_sponsorship_now: false
+  needs_sponsorship_future: true
+  internship_auth: unknown    # CPT | OPT | none | unknown  (F-1/J-1 only)
+  citizenship: ["Example Country"]
+other:
+  drivers_license: false
+  car: false
+  clearance_eligible: false
+  government_employee_past: false
+  non_compete: false
+  travel: "domestic, small %"
+eeo:                          # exactly what the user chose; "decline" is allowed everywhere
+  gender: "decline"
+  race: "decline"
+  hispanic: "decline"
+  veteran: "I am not a protected veteran"
+  disability: "decline"
+resumes:                      # 1–4 versions; use_for = regex on the job title (first match wins)
+  - id: A
+    label: "Controls / Robotics"
+    file: "resumes/Resume_A.pdf"
+    use_for: "robot|control|autonom|gnc|mechatron"
+  - id: B
+    label: "Embedded / Hardware"
+    file: "resumes/Resume_B.pdf"
+    use_for: "embedded|firmware|electrical|hardware|fpga"
+  - id: C
+    label: "General"
+    file: "resumes/Resume_C.pdf"
+    use_for: ".*"
+report_language: "en"         # en | zh-TW | ...

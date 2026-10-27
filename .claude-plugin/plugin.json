@@ -1,0 +1,7 @@
+{
+  "name": "internship-apply-general",
+  "version": "0.1.0",
+  "description": "Guided, truthful internship/job application pipeline for Claude Code: staged setup, screening, form filling per submission mode, archive, park-and-resume.",
+  "license": "MIT",
+  "keywords": ["internship", "job-search", "applications", "greenhouse", "lever", "ashby", "workday"]
+}

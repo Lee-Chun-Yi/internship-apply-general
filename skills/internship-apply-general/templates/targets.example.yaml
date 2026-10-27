@@ -1,0 +1,15 @@
+# career/targets.yaml — boards for scripts/scan.py (jobs-mcp specs). Test each token in setup stage 3.
+boards:
+  - greenhouse:waymo
+  - greenhouse:andurilindustries  # many defense roles need US citizenship; screened per posting
+  - lever:zoox
+  - ashby:skydio
+linkedin:
+  - {keywords: "robotics intern", location: "United States"}
+  - {keywords: "embedded software intern", location: "United States"}
+filters:
+  include_regex: "intern|internship"
+  exclude_regex: "senior|staff|principal|manager|director|phd only|co-?op"
+  location_exclude_regex: ""   # e.g. "Canada|London|India" to keep one country
+  relevant_regex: "robot|autonom|control|embedded|firmware|software|perception|vision|machine learning|\bml\b|electrical|hardware|systems"
+  rank_query: "robotics controls embedded"
