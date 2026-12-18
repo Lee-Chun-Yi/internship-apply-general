@@ -47,7 +47,14 @@ Never do any of these: solve or click through a CAPTCHA / "press & hold" challen
 agent or other fingerprints to dodge a check, rotate IPs/VPNs, or create a new account to get past
 a block.
 
-## 4. If the main profile keeps getting blocked by hand too
+## 4. Background-tab limits (seen on Walmart 2026-12-18)
+In a `background: true` tab, `take_screenshot` times out (`Page.captureScreenshot timed out`), and
+some controls never become clickable ("did not become interactive"), e.g. fulfillment radios and
+spec panels such as "More details". Read the facts from the snapshot first. If you still need the
+control, `select_page` with `bringToFront: true` on your pageId, take a fresh snapshot and retry
+once. Don't retry the click in the background.
+
+## 5. If the main profile keeps getting blocked by hand too
 The profile's cookies for that site are flagged. Ask the user to clear that one site's data in the
 Chrome MCP window (padlock icon → Site settings → Delete data), not the whole profile, since
 LinkedIn/Handshake logins live there. Then load the site once by hand before letting the agent
