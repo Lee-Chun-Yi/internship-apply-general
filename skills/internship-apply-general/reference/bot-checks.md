@@ -52,7 +52,9 @@ In a `background: true` tab, `take_screenshot` times out (`Page.captureScreensho
 some controls never become clickable ("did not become interactive"), e.g. fulfillment radios and
 spec panels such as "More details". Read the facts from the snapshot first. If you still need the
 control, `select_page` with `bringToFront: true` on your pageId, take a fresh snapshot and retry
-once. Don't retry the click in the background.
+once. Don't retry the click in the background. Some controls stay unclickable even in front
+(e.g. Walmart's "Pickup · Get it nearby" radio when the selected store has no stock): treat them as
+inert and find another route to the same information.
 
 ## 5. If the main profile keeps getting blocked by hand too
 The profile's cookies for that site are flagged. Ask the user to clear that one site's data in the
