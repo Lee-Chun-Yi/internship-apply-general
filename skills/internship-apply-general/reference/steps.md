@@ -49,8 +49,9 @@ technical roles); skip work-study-only roles for international students, citizen
 remote-only roles. Dedupe against `career/on_campus_tracker.md`; list new ones in the report.
 
 ## 4. Browser rules
-See rules.md (chrome-devtools MCP only, own tabs with markers, check `location.href` before every
-action, fresh snapshots, never touch other tabs). Portal-specific tips: portal-tips.md.
+See rules.md (chrome-devtools MCP only, own tabs with markers, check the tab's URL in `list_pages`
+before every action, fresh snapshots, never touch other tabs). Portal-specific tips: portal-tips.md.
+Bot checks and the automatic fallback when a site blocks us: bot-checks.md.
 Before any Submit run `form.checkValidity()` over the inputs; some forms mark an "If other, please
 specify" box required even when Other is not chosen (fill "N/A").
 

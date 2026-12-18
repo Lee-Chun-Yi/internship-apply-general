@@ -29,7 +29,8 @@ every phase (re-read, change, write back; never rewrite other runs' files).
 ## 2. Packet fields for parking (added to the packet schema in orchestration.md)
 - `blocked_on`: one of `question` (a field with no approved answer), `captcha`, `login`
   (existing account), `new_account`, `email_code`, `email_link`, `user_decision`
-  (e.g. eligibility doubt), `review` (form complete, waiting for the user's OK).
+  (e.g. eligibility doubt), `review` (form complete, waiting for the user's OK), `bot_block`
+  (site blocked us and the fallback ladder in `reference/bot-checks.md` §3 ran out).
 - `resume_step`: the next thing to do when unblocked, in plain words and tied to the portal flow,
   e.g. `"Workday step 3/6 Application Questions: answer Q 'current immigration status', then Save
   and Continue, then steps 4–6, Review, Submit, archive"`.
@@ -37,7 +38,7 @@ every phase (re-read, change, write back; never rewrite other runs' files).
   [field…], answers_needed: [{question, options, proposed}], tailored_pdf, archive_ready: bool}` —
   enough to rebuild the form from scratch if the tab is gone.
 - `parked_at`, `parked_by` (subagent name), and the packet `status` becomes `PENDING` (question /
-  decision / review) or `MANUAL` (captcha / login / account / email).
+  decision / review) or `MANUAL` (captcha / login / account / email / bot_block).
 
 ## 3. How to PARK (any agent, any phase)
 1. Fill every field you can answer from the sources; do not submit.
@@ -55,8 +56,8 @@ or packet id or report number>`, plus any answers the user typed ("2: F-1", "cod
    ones still open). Also read the PENDING/SITTING files of those runs for the user's answers.
 2. For each target packet: re-read it; if `status` is SUBMITTED or an archive folder already exists
    for its canonical_key, mark it done and skip (never submit twice).
-3. Find its tab: `list_pages`, match `resume_hint.page_id` AND url; confirm `location.href` before
-   typing. If the tab is gone or the session expired, open `resume_hint.url` in a new tab
+3. Find its tab: `list_pages`, match `resume_hint.page_id` AND url; confirm the URL in `list_pages`
+   before typing. If the tab is gone or the session expired, open `resume_hint.url` in a new tab
    (with a marker), sign in if needed (attended mode: password only if the user gives it in this
    chat; never store it), and re-fill from `resume_hint.filled`.
 4. Apply the user's answer to the blocking field (a new answer the user gives is ALSO proposed for
