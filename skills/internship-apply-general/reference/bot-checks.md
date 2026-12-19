@@ -48,11 +48,35 @@ A CAPTCHA that appears **after Submit** is not a block: park it as `captcha` (se
 
 **Connection-level blocks: skip steps 1–2.** If the very first load of a site shows a challenge
 (Target: "Human verification" / "Press & hold", HTTP 435), or the site is listed below, retrying
-and `isolatedContext` won't help, since the shared Chrome itself is what's detected. Go straight
-to step 3: park its items as `bot_block` with a note `connection-level`, so the user knows to
-open them in their normal Chrome, not the Chrome MCP window. An unattended run never launches a
-second Chrome or drives the screen with agent-desktop to get around this. Known connection-level
-sites: Target (2026-12-18). Add others here when found.
+and `isolatedContext` won't help, since the shared Chrome itself is what's detected. Go
+straight
+to the screen route below. Known connection-level sites: Target (2026-12-18). Add others here
+when found.
+
+**Screen route (user approved 2026-12-18: the run may take over the screen and use the physical
+mouse/keyboard, but only while the user is away from the computer).** Before starting it for a
+site, run `pwsh -NoProfile -File scripts/user-away.ps1` (default: 10 minutes without input):
+- `AWAY`: go ahead.
+- `PRESENT`: the user may be at the computer. Don't take over; park the site's items as
+  `bot_block` (`connection-level`) and move on.
+- `LOCKED`: agent-desktop can't drive a locked desktop. Park the same way.
+Check only before starting, not between steps: the route's own `--headed` clicks reset the idle
+timer.
+
+Launch a plain Chrome with a temp profile and no debugging port
+(`chrome.exe --user-data-dir=<scratchpad temp dir> --no-first-run <url>`) and drive it with the
+agent-desktop CLI (see the global chrome-mcp skill for the commands that worked on Target):
+- The window stays on the user's current desktop: agent-desktop can't see Desktop 2.
+- Open each new URL by running the same `chrome.exe --user-data-dir=<same dir> <url>` again.
+- Read with `snapshot --window-id <id> --max-depth 50 --compact --timeout-ms 30000`.
+- Headless clicks may report success without effect (accordions): use `--headed mouse-click`
+  inside the element's bounds. Typing uses `--headed type`.
+- All other rules still hold: no CAPTCHA / "press & hold", no passwords or MFA codes, stop before
+  final Submit per rules.md, same pacing.
+- Close that Chrome normally and delete the temp profile when the site's items are done.
+If the screen route fails too (a challenge appears there, or agent-desktop can't read the page),
+park the items as `bot_block` with the note `connection-level`, so the user opens them in their
+normal Chrome.
 
 Never do any of these: solve or click through a CAPTCHA / "press & hold" challenge, change the user
 agent or other fingerprints to dodge a check, rotate IPs/VPNs, or create a new account to get past
