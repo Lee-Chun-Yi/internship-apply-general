@@ -1,9 +1,12 @@
 # Bot checks: avoid them, detect them, fall back
 
 Tested 2026-12-18 on the shared Chrome (port 9333): bot.sannysoft.com passes every check
-(`navigator.webdriver` missing, no Selenium/Phantom/headless traces). So when a site blocks us, the
-cause is behaviour or the profile's cookie reputation, not a fixed fingerprint. That is also why
-the user is sometimes blocked when they browse in this profile by hand.
+(`navigator.webdriver` missing, no Selenium/Phantom/headless traces). Most blocks come from
+behaviour or the profile's cookie reputation. Some sites detect the automation connection itself:
+an A/B test the same day (same PC, IP and URL) showed a fresh Chrome without
+`--remote-debugging-port` loading Target search normally, while the shared Chrome got
+"Press & hold" even in an `isolatedContext`. The debugging connection is also why the user is
+sometimes blocked when they browse in this profile by hand.
 
 ## 1. Habits that keep us under the radar (always)
 - **No page scripts on bot-protected sites.** Don't call `evaluate_script` on retail / careers sites
@@ -43,6 +46,14 @@ A CAPTCHA that appears **after Submit** is not a block: park it as `captcha` (se
 4. **Hand to the user.** A `bot_block` item goes on the SITTING list. The user opens it by hand
    (passing any "press & hold" or CAPTCHA themselves, never the agent), then says `resume <n>`.
 
+**Connection-level blocks: skip steps 1–2.** If the very first load of a site shows a challenge
+(Target: "Human verification" / "Press & hold", HTTP 435), or the site is listed below, retrying
+and `isolatedContext` won't help, since the shared Chrome itself is what's detected. Go straight
+to step 3: park its items as `bot_block` with a note `connection-level`, so the user knows to
+open them in their normal Chrome, not the Chrome MCP window. An unattended run never launches a
+second Chrome or drives the screen with agent-desktop to get around this. Known connection-level
+sites: Target (2026-12-18). Add others here when found.
+
 Never do any of these: solve or click through a CAPTCHA / "press & hold" challenge, change the user
 agent or other fingerprints to dodge a check, rotate IPs/VPNs, or create a new account to get past
 a block.
@@ -57,7 +68,8 @@ once. Don't retry the click in the background. Some controls stay unclickable ev
 inert and find another route to the same information.
 
 ## 5. If the main profile keeps getting blocked by hand too
-The profile's cookies for that site are flagged. Ask the user to clear that one site's data in the
+For a connection-level site (section 3), the user should use their normal Chrome for it instead.
+Otherwise the profile's cookies for that site are flagged. Ask the user to clear that one site's data in the
 Chrome MCP window (padlock icon → Site settings → Delete data), not the whole profile, since
 LinkedIn/Handshake logins live there. Then load the site once by hand before letting the agent
 back on it.
